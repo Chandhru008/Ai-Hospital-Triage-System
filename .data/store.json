@@ -1,0 +1,242 @@
+{
+  "patientCounter": 10,
+  "patients": [
+    {
+      "name": "Arjun Khan",
+      "age": 7,
+      "gender": "Female",
+      "symptoms": "persistent abdominal pain with vomiting",
+      "duration": "12 hours",
+      "id": "patient_1",
+      "status": "Waiting",
+      "createdAt": "2026-03-24T16:42:16.316Z"
+    },
+    {
+      "name": "Ravi Khan",
+      "age": 79,
+      "gender": "Male",
+      "symptoms": "high fever and dizziness",
+      "duration": "9 hours",
+      "id": "patient_2",
+      "status": "Waiting",
+      "createdAt": "2026-03-24T16:42:16.321Z"
+    },
+    {
+      "name": "Kabir Roy",
+      "age": 44,
+      "gender": "Other",
+      "symptoms": "head injury after a fall",
+      "duration": "1 hours",
+      "id": "patient_3",
+      "status": "Admitted",
+      "createdAt": "2026-03-24T16:42:16.324Z",
+      "admittedAt": "2026-03-25T17:11:46.335Z"
+    },
+    {
+      "name": "Kabir Singh",
+      "age": 75,
+      "gender": "Other",
+      "symptoms": "severe cough and low oxygen",
+      "duration": "2 hours",
+      "id": "patient_4",
+      "status": "Waiting",
+      "createdAt": "2026-03-24T16:42:51.882Z"
+    },
+    {
+      "name": "Anita Roy",
+      "age": 32,
+      "gender": "Female",
+      "symptoms": "moderate weakness and confusion",
+      "duration": "2 hours",
+      "id": "patient_5",
+      "status": "Admitted",
+      "createdAt": "2026-03-24T16:42:51.884Z",
+      "admittedAt": "2026-03-24T16:48:39.534Z"
+    },
+    {
+      "name": "Arjun Khan",
+      "age": 30,
+      "gender": "Other",
+      "symptoms": "persistent abdominal pain with vomiting",
+      "duration": "11 hours",
+      "id": "patient_6",
+      "status": "Admitted",
+      "createdAt": "2026-03-24T16:42:51.888Z",
+      "admittedAt": "2026-03-24T16:43:06.686Z"
+    },
+    {
+      "name": "aashika",
+      "age": 21,
+      "gender": "Female",
+      "symptoms": "head ache, dizzy",
+      "duration": "5 days",
+      "id": "patient_7",
+      "status": "Admitted",
+      "createdAt": "2026-03-24T16:46:24.376Z",
+      "admittedAt": "2026-03-24T16:48:31.795Z",
+      "doctorDiagnosis": "medicine",
+      "doctorPlan": "",
+      "recommendedSpecialists": []
+    },
+    {
+      "name": "b",
+      "age": 95,
+      "gender": "Male",
+      "symptoms": "cough",
+      "duration": "1 day",
+      "id": "patient_8",
+      "status": "Waiting",
+      "createdAt": "2026-03-25T17:07:51.920Z"
+    },
+    {
+      "name": "srushti",
+      "age": 21,
+      "gender": "Female",
+      "symptoms": "migrane",
+      "duration": "5 years",
+      "id": "patient_9",
+      "status": "Waiting",
+      "createdAt": "2026-03-25T17:24:41.705Z"
+    },
+    {
+      "name": "sneha",
+      "age": 25,
+      "gender": "Female",
+      "symptoms": "premature child birth",
+      "duration": "2 hours",
+      "id": "patient_10",
+      "status": "Waiting",
+      "createdAt": "2026-03-25T17:29:08.445Z"
+    }
+  ],
+  "triageResults": [
+    {
+      "patientId": "patient_1",
+      "priority": "Urgent",
+      "score": 65,
+      "explanation": "Red flags detected: High fever (> 103°F). Vital signs abnormalities detected. Reported symptoms indicate potential severity. Age is a contributing risk factor.",
+      "redFlags": [
+        "High fever (> 103°F)"
+      ],
+      "id": "triage_patient_1_1774370536319",
+      "createdAt": "2026-03-24T16:42:16.319Z"
+    },
+    {
+      "patientId": "patient_2",
+      "priority": "Urgent",
+      "score": 67,
+      "explanation": "Red flags detected: High fever (> 103°F), Abnormal blood pressure. Reported symptoms indicate potential severity. Age is a contributing risk factor.",
+      "redFlags": [
+        "High fever (> 103°F)",
+        "Abnormal blood pressure"
+      ],
+      "id": "triage_patient_2_1774370536323",
+      "createdAt": "2026-03-24T16:42:16.323Z"
+    },
+    {
+      "patientId": "patient_3",
+      "priority": "Critical",
+      "score": 100,
+      "explanation": "Red flags detected: Low oxygen saturation (SpO2 < 90%), High fever (> 103°F), Abnormal blood pressure. Vital signs abnormalities detected. Reported symptoms indicate potential severity.",
+      "redFlags": [
+        "Low oxygen saturation (SpO2 < 90%)",
+        "High fever (> 103°F)",
+        "Abnormal blood pressure"
+      ],
+      "id": "triage_patient_3_1774370536325",
+      "createdAt": "2026-03-24T16:42:16.325Z"
+    },
+    {
+      "patientId": "patient_4",
+      "priority": "Critical",
+      "score": 75,
+      "explanation": "Red flags detected: High fever (> 103°F). Vital signs abnormalities detected. Reported symptoms indicate potential severity. Age is a contributing risk factor.",
+      "redFlags": [
+        "High fever (> 103°F)"
+      ],
+      "id": "triage_patient_4_1774370571883",
+      "createdAt": "2026-03-24T16:42:51.883Z"
+    },
+    {
+      "patientId": "patient_5",
+      "priority": "Urgent",
+      "score": 42,
+      "explanation": "Red flags detected: High fever (> 103°F). Vital signs abnormalities detected. Reported symptoms indicate potential severity.",
+      "redFlags": [
+        "High fever (> 103°F)"
+      ],
+      "id": "triage_patient_5_1774370571886",
+      "createdAt": "2026-03-24T16:42:51.886Z"
+    },
+    {
+      "patientId": "patient_6",
+      "priority": "Moderate",
+      "score": 32,
+      "explanation": "Red flags detected: High fever (> 103°F). Reported symptoms indicate potential severity.",
+      "redFlags": [
+        "High fever (> 103°F)"
+      ],
+      "id": "triage_patient_6_1774370571889",
+      "createdAt": "2026-03-24T16:42:51.889Z"
+    },
+    {
+      "patientId": "patient_7",
+      "priority": "Moderate",
+      "score": 20,
+      "explanation": "Red flags detected: High fever (> 103°F).",
+      "redFlags": [
+        "High fever (> 103°F)"
+      ],
+      "id": "triage_patient_7_1774370784387",
+      "createdAt": "2026-03-24T16:46:24.387Z"
+    },
+    {
+      "patientId": "patient_8",
+      "priority": "Moderate",
+      "score": 35,
+      "explanation": "Red flags detected: High fever (> 103°F). Age is a contributing risk factor.",
+      "redFlags": [
+        "High fever (> 103°F)"
+      ],
+      "id": "triage_patient_8_1774458471935",
+      "createdAt": "2026-03-25T17:07:51.935Z"
+    },
+    {
+      "patientId": "patient_9",
+      "priority": "Moderate",
+      "score": 20,
+      "explanation": "Red flags detected: High fever (> 103°F).",
+      "redFlags": [
+        "High fever (> 103°F)"
+      ],
+      "id": "triage_patient_9_1774459481715",
+      "createdAt": "2026-03-25T17:24:41.715Z"
+    },
+    {
+      "patientId": "patient_10",
+      "priority": "Moderate",
+      "score": 20,
+      "explanation": "Red flags detected: High fever (> 103°F).",
+      "redFlags": [
+        "High fever (> 103°F)"
+      ],
+      "id": "triage_patient_10_1774459748457",
+      "createdAt": "2026-03-25T17:29:08.457Z"
+    }
+  ],
+  "overrides": [
+    [
+      "patient_10",
+      [
+        {
+          "patientId": "patient_10",
+          "originalPriority": "Moderate",
+          "newPriority": "Critical",
+          "doctorNote": "child birth!!",
+          "id": "override_patient_10_1774459769996",
+          "createdAt": "2026-03-25T17:29:29.996Z"
+        }
+      ]
+    ]
+  ]
+}
