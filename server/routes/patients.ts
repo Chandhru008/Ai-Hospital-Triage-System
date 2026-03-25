@@ -13,6 +13,8 @@ export const createPatient: RequestHandler = (req, res) => {
       gender: req.body.gender,
       symptoms: req.body.symptoms,
       duration: req.body.duration,
+      medicalHistory:
+        typeof req.body.medicalHistory === "string" ? req.body.medicalHistory : undefined,
     };
 
     if (!patientData.name || !patientData.age || !patientData.symptoms) {
@@ -68,12 +70,16 @@ export const updatePatient: RequestHandler = (req, res) => {
   try {
     const patientId = getParam(req.params.id);
     const updates: Partial<Patient> = {
+      medicalHistory:
+        typeof req.body.medicalHistory === "string" ? req.body.medicalHistory : undefined,
       doctorDiagnosis:
         typeof req.body.doctorDiagnosis === "string"
           ? req.body.doctorDiagnosis
           : undefined,
       doctorPlan:
         typeof req.body.doctorPlan === "string" ? req.body.doctorPlan : undefined,
+      prescriptions:
+        typeof req.body.prescriptions === "string" ? req.body.prescriptions : undefined,
       recommendedSpecialists: Array.isArray(req.body.recommendedSpecialists)
         ? (req.body.recommendedSpecialists.filter((x: unknown) => typeof x === "string") as string[])
         : typeof req.body.recommendedSpecialists === "string"

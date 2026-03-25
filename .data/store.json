@@ -1,5 +1,5 @@
 {
-  "patientCounter": 10,
+  "patientCounter": 17,
   "patients": [
     {
       "name": "Arjun Khan",
@@ -39,8 +39,14 @@
       "symptoms": "severe cough and low oxygen",
       "duration": "2 hours",
       "id": "patient_4",
-      "status": "Waiting",
-      "createdAt": "2026-03-24T16:42:51.882Z"
+      "status": "Admitted",
+      "createdAt": "2026-03-24T16:42:51.882Z",
+      "admittedAt": "2026-03-25T18:44:26.071Z",
+      "doctorDiagnosis": "sdfsfsf",
+      "doctorPlan": "adgsdg",
+      "recommendedSpecialists": [
+        "asdgadgds"
+      ]
     },
     {
       "name": "Anita Roy",
@@ -107,6 +113,81 @@
       "id": "patient_10",
       "status": "Waiting",
       "createdAt": "2026-03-25T17:29:08.445Z"
+    },
+    {
+      "name": "chnd",
+      "age": 44,
+      "gender": "Male",
+      "symptoms": "chest pain",
+      "duration": "2",
+      "id": "patient_11",
+      "status": "Waiting",
+      "createdAt": "2026-03-25T18:42:17.295Z"
+    },
+    {
+      "name": "eafda",
+      "age": 45,
+      "gender": "Male",
+      "symptoms": "hearrt dsdsd",
+      "duration": "4",
+      "id": "patient_12",
+      "status": "Waiting",
+      "createdAt": "2026-03-25T18:45:44.276Z"
+    },
+    {
+      "name": "chandhru",
+      "age": 20,
+      "gender": "Male",
+      "symptoms": "fever",
+      "duration": "4",
+      "medicalHistory": "no problem",
+      "id": "patient_13",
+      "status": "Waiting",
+      "createdAt": "2026-03-25T18:54:41.656Z"
+    },
+    {
+      "name": "chandhru fdfdfd",
+      "age": 45,
+      "gender": "Male",
+      "symptoms": "fever",
+      "duration": "4",
+      "medicalHistory": "diabetes",
+      "id": "patient_14",
+      "status": "Waiting",
+      "createdAt": "2026-03-25T18:55:57.229Z"
+    },
+    {
+      "name": "chandhru nadar",
+      "age": 18,
+      "gender": "Male",
+      "symptoms": "heart attack",
+      "duration": "2",
+      "medicalHistory": "diabetes",
+      "id": "patient_15",
+      "status": "Waiting",
+      "createdAt": "2026-03-25T18:59:45.945Z"
+    },
+    {
+      "name": "aaaaaa",
+      "age": 78,
+      "gender": "Male",
+      "symptoms": "constant chest pain, bleeding from nostrils ",
+      "duration": "3hours",
+      "medicalHistory": "diabetes",
+      "id": "patient_16",
+      "status": "Waiting",
+      "createdAt": "2026-03-25T19:01:41.844Z"
+    },
+    {
+      "name": "cxcxc",
+      "age": 40,
+      "gender": "Other",
+      "symptoms": "chest pain ",
+      "duration": "2",
+      "medicalHistory": "diabetes",
+      "id": "patient_17",
+      "status": "Waiting",
+      "createdAt": "2026-03-25T19:04:17.435Z"
     }
   ],
   "triageResults": [
@@ -222,6 +303,93 @@
       ],
       "id": "triage_patient_10_1774459748457",
       "createdAt": "2026-03-25T17:29:08.457Z"
+    },
+    {
+      "patientId": "patient_11",
+      "priority": "Critical",
+      "score": 80,
+      "explanation": "Red flags detected: Chest pain reported, High fever (> 103°F). Vital signs abnormalities detected.",
+      "redFlags": [
+        "Chest pain reported",
+        "High fever (> 103°F)"
+      ],
+      "id": "triage_patient_11_1774464137303",
+      "createdAt": "2026-03-25T18:42:17.303Z"
+    },
+    {
+      "patientId": "patient_12",
+      "priority": "Critical",
+      "score": 100,
+      "explanation": "Red flags detected: Low oxygen saturation (SpO2 < 90%), Critical oxygen saturation (SpO2 < 85%), High fever (> 103°F), Abnormal heart rate (HR > 130 or < 40), Abnormal blood pressure. Vital signs abnormalities detected.",
+      "redFlags": [
+        "Low oxygen saturation (SpO2 < 90%)",
+        "Critical oxygen saturation (SpO2 < 85%)",
+        "High fever (> 103°F)",
+        "Abnormal heart rate (HR > 130 or < 40)",
+        "Abnormal blood pressure"
+      ],
+      "id": "triage_patient_12_1774464344280",
+      "createdAt": "2026-03-25T18:45:44.280Z"
+    },
+    {
+      "patientId": "patient_13",
+      "priority": "Moderate",
+      "score": 20,
+      "explanation": "Red flags detected: High fever (> 103°F).",
+      "redFlags": [
+        "High fever (> 103°F)"
+      ],
+      "id": "triage_patient_13_1774464881663",
+      "createdAt": "2026-03-25T18:54:41.663Z"
+    },
+    {
+      "patientId": "patient_14",
+      "priority": "Moderate",
+      "score": 20,
+      "explanation": "Red flags detected: High fever (> 103°F).",
+      "redFlags": [
+        "High fever (> 103°F)"
+      ],
+      "id": "triage_patient_14_1774464957233",
+      "createdAt": "2026-03-25T18:55:57.233Z"
+    },
+    {
+      "patientId": "patient_15",
+      "priority": "Moderate",
+      "score": 20,
+      "explanation": "Red flags detected: High fever (> 103°F).",
+      "redFlags": [
+        "High fever (> 103°F)"
+      ],
+      "id": "triage_patient_15_1774465185949",
+      "createdAt": "2026-03-25T18:59:45.949Z"
+    },
+    {
+      "patientId": "patient_16",
+      "priority": "Critical",
+      "score": 100,
+      "explanation": "Red flags detected: Chest pain reported, High fever (> 103°F). Vital signs abnormalities detected. Reported symptoms indicate potential severity. Age is a contributing risk factor.",
+      "redFlags": [
+        "Chest pain reported",
+        "High fever (> 103°F)"
+      ],
+      "id": "triage_patient_16_1774465301848",
+      "createdAt": "2026-03-25T19:01:41.848Z"
+    },
+    {
+      "patientId": "patient_17",
+      "priority": "Critical",
+      "score": 100,
+      "explanation": "Red flags detected: Low oxygen saturation (SpO2 < 90%), Critical oxygen saturation (SpO2 < 85%), Chest pain reported, High fever (> 103°F), Abnormal blood pressure. Vital signs abnormalities detected.",
+      "redFlags": [
+        "Low oxygen saturation (SpO2 < 90%)",
+        "Critical oxygen saturation (SpO2 < 85%)",
+        "Chest pain reported",
+        "High fever (> 103°F)",
+        "Abnormal blood pressure"
+      ],
+      "id": "triage_patient_17_1774465457440",
+      "createdAt": "2026-03-25T19:04:17.440Z"
     }
   ],
   "overrides": [

@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { toast } from "sonner";
 import {
   AlertTriangle,
   Activity,
@@ -54,19 +55,54 @@ export default function Dashboard() {
   const [savingClinical, setSavingClinical] = useState(false);
   const [simulationCount, setSimulationCount] = useState(3);
   const [simulationRunning, setSimulationRunning] = useState(false);
+  const [showCriticalPopup, setShowCriticalPopup] = useState(false);
+  const [criticalPopupCount, setCriticalPopupCount] = useState(0);
   const lastCriticalCount = useRef(0);
+  const lastCriticalRepeatAlertAt = useRef<number>(0);
+  const hasRequestedNotificationPermission = useRef(false);
 
   const playCriticalBeep = () => {
-    const audioCtx = new window.AudioContext();
-    const oscillator = audioCtx.createOscillator();
-    const gainNode = audioCtx.createGain();
-    oscillator.type = "sine";
-    oscillator.frequency.value = 740;
-    gainNode.gain.value = 0.03;
-    oscillator.connect(gainNode);
-    gainNode.connect(audioCtx.destination);
-    oscillator.start();
-    oscillator.stop(audioCtx.currentTime + 0.18);
+    try {
+      const AudioContextCtor =
+        window.AudioContext ||
+        (window as Window & { webkitAudioContext?: typeof AudioContext })
+          .webkitAudioContext;
+      if (!AudioContextCtor) return;
+      const audioCtx = new AudioContextCtor();
+      const oscillator = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.value = 740;
+      gainNode.gain.value = 0.03;
+      oscillator.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      oscillator.start();
+      oscillator.stop(audioCtx.currentTime + 0.18);
+    } catch {
+      // Ignore audio failures (autoplay policy / browser limitations)
+    }
+  };
+
+  const showWindowCriticalPopup = (criticalCount: number) => {
+    const title = "Critical Patient Alert";
+    const message = `${criticalCount} critical patient${criticalCount === 1 ? "" : "s"} in queue. Please escalate immediately.`;
+
+    if (typeof window !== "undefined" && "Notification" in window) {
+      if (Notification.permission === "granted") {
+        const notification = new Notification(title, {
+          body: message,
+          requireInteraction: true,
+        });
+        notification.onclick = () => {
+          window.focus();
+          notification.close();
+        };
+        return;
+      }
+    }
+
+    // Fallback to blocking window popup when notifications are unavailable/denied.
+    window.alert(`${title}\n\n${message}`);
   };
 
   const getDeteriorationAlert = (
@@ -174,6 +210,19 @@ export default function Dashboard() {
     };
   }, [autoRefresh]);
 
+  useEffect(() => {
+    // Ask once so alerts can appear as browser/window notifications.
+    if (
+      !hasRequestedNotificationPermission.current &&
+      typeof window !== "undefined" &&
+      "Notification" in window &&
+      Notification.permission === "default"
+    ) {
+      hasRequestedNotificationPermission.current = true;
+      void Notification.requestPermission();
+    }
+  }, []);
+
   const getPriorityColor = (priority?: string) => {
     switch (priority) {
       case "Critical":
@@ -211,14 +260,44 @@ export default function Dashboard() {
     }
   };
 
-  const livePatients = useMemo(
-    () => patients.filter((p) => p.status !== "Admitted"),
-    [patients]
-  );
-  const admittedPatients = useMemo(
-    () => patients.filter((p) => p.status === "Admitted"),
-    [patients]
-  );
+  const priorityRank = (p?: PriorityLevel) => {
+    switch (p) {
+      case "Critical":
+        return 0;
+      case "Urgent":
+        return 1;
+      case "Moderate":
+        return 2;
+      default:
+        return 3; // Pending/unknown
+    }
+  };
+
+  const sortByPriorityThenTime = (a: PatientWithTriage, b: PatientWithTriage) => {
+    const pr = priorityRank(a.activePriority) - priorityRank(b.activePriority);
+    if (pr !== 0) return pr;
+    const at = new Date(a.createdAt || 0).getTime();
+    const bt = new Date(b.createdAt || 0).getTime();
+    return at - bt; // older first within same priority
+  };
+
+  const livePatients = useMemo(() => {
+    return patients
+      .filter((p) => p.status !== "Admitted")
+      .slice()
+      .sort(sortByPriorityThenTime);
+  }, [patients]);
+
+  const admittedPatients = useMemo(() => {
+    return patients
+      .filter((p) => p.status === "Admitted")
+      .slice()
+      .sort((a, b) => {
+        const at = new Date(a.admittedAt || a.createdAt || 0).getTime();
+        const bt = new Date(b.admittedAt || b.createdAt || 0).getTime();
+        return bt - at;
+      });
+  }, [patients]);
   const filteredPatients = queueFilter === "queue" ? livePatients : admittedPatients;
   const criticalPatients = livePatients.filter((p) => p.activePriority === "Critical").length;
   const urgentPatients = livePatients.filter((p) => p.activePriority === "Urgent").length;
@@ -227,6 +306,35 @@ export default function Dashboard() {
     () => livePatients.filter((p) => p.deterioration),
     [livePatients]
   );
+
+  useEffect(() => {
+    // Repeat buzzer + popup every 5 minutes while any Critical patients exist in queue.
+    const timer = window.setInterval(() => {
+      const criticalNow = livePatients.filter((p) => p.activePriority === "Critical").length;
+      if (criticalNow === 0) {
+        lastCriticalRepeatAlertAt.current = 0;
+        return;
+      }
+
+      const now = Date.now();
+      const last = lastCriticalRepeatAlertAt.current;
+      const fiveMinutes = 5 * 60 * 1000;
+
+      if (last === 0 || now - last >= fiveMinutes) {
+        playCriticalBeep();
+        setCriticalPopupCount(criticalNow);
+        setShowCriticalPopup(true);
+        showWindowCriticalPopup(criticalNow);
+        toast.error("Critical patient(s) waiting", {
+          description: `${criticalNow} critical case(s) in queue. Please escalate immediately.`,
+          duration: 12000,
+        });
+        lastCriticalRepeatAlertAt.current = now;
+      }
+    }, 30_000);
+
+    return () => window.clearInterval(timer);
+  }, [livePatients]);
 
   const selectedPatientData = patients.find((p) => p.id === selectedPatient);
 
@@ -351,6 +459,9 @@ export default function Dashboard() {
             <div style="grid-column: 1 / -1;"><strong>Symptoms:</strong> ${patient.symptoms}</div>
             <div><strong>Duration:</strong> ${patient.duration}</div>
             <div><strong>Status:</strong> ${patient.status || "Waiting"}</div>
+            <div style="grid-column: 1 / -1;"><strong>Medical history:</strong> ${
+              (patient.medicalHistory || "").trim() ? patient.medicalHistory : "Not provided"
+            }</div>
           </div>
 
           <h2 style="margin:18px 0 8px 0;">Clinical Insights</h2>
@@ -430,6 +541,36 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-950 via-blue-950 to-slate-950">
+      {showCriticalPopup && (
+        <div className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm flex items-center justify-center px-4">
+          <div className="w-full max-w-md rounded-xl border border-red-700/60 bg-slate-900 shadow-2xl p-6">
+            <div className="flex items-start gap-3">
+              <div className="bg-red-600/20 p-2 rounded-lg">
+                <AlertTriangle className="w-6 h-6 text-red-400" />
+              </div>
+              <div className="flex-1">
+                <h2 className="text-xl font-bold text-white">Critical Patient Alert</h2>
+                <p className="text-sm text-red-200 mt-2">
+                  {criticalPopupCount} critical patient
+                  {criticalPopupCount === 1 ? "" : "s"} currently in queue.
+                </p>
+                <p className="text-xs text-slate-300 mt-2">
+                  Please prioritize immediate clinical review and escalation.
+                </p>
+              </div>
+            </div>
+            <div className="mt-6 flex items-center justify-end gap-2">
+              <button
+                onClick={() => setShowCriticalPopup(false)}
+                className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-medium"
+              >
+                Acknowledge
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Header */}
       <div className="border-b border-slate-800 bg-slate-900/50 backdrop-blur-sm sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8">
@@ -742,6 +883,18 @@ export default function Dashboard() {
                     </p>
                     <p className="text-xs text-slate-500 mt-2">
                       Duration: {selectedPatientData.duration}
+                    </p>
+                  </div>
+
+                  {/* Medical History */}
+                  <div className="border-t border-slate-800 pt-4">
+                    <h4 className="font-semibold text-white mb-2 text-sm">
+                      Medical History
+                    </h4>
+                    <p className="text-sm text-slate-400 whitespace-pre-wrap">
+                      {selectedPatientData.medicalHistory?.trim()
+                        ? selectedPatientData.medicalHistory
+                        : "Not provided"}
                     </p>
                   </div>
 

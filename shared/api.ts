@@ -30,11 +30,13 @@ export interface Patient {
   gender: string;
   symptoms: string;
   duration: string;
+  medicalHistory?: string;
   status?: "Waiting" | "Admitted";
   admittedAt?: Date;
   doctorDiagnosis?: string;
   recommendedSpecialists?: string[];
   doctorPlan?: string;
+  prescriptions?: string;
   createdAt?: Date;
 }
 

@@ -24,6 +24,7 @@ export default function Index() {
     gender: "",
     symptoms: "",
     duration: "",
+    medicalHistory: "",
     heartRate: "",
     systolicBP: "",
     diastolicBP: "",
@@ -59,6 +60,7 @@ export default function Index() {
           gender: formData.gender,
           symptoms: formData.symptoms,
           duration: formData.duration,
+          medicalHistory: formData.medicalHistory,
         }),
       });
 
@@ -252,6 +254,20 @@ export default function Index() {
                       placeholder="e.g., 2 hours, 3 days"
                       className="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
                       required
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-slate-300 mb-2">
+                      Previous Medical History (optional)
+                    </label>
+                    <textarea
+                      name="medicalHistory"
+                      value={formData.medicalHistory}
+                      onChange={handleInputChange}
+                      placeholder="e.g., diabetes, hypertension, asthma, prior surgeries, allergies..."
+                      rows={3}
+                      className="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition resize-none"
                     />
                   </div>
                 </div>
